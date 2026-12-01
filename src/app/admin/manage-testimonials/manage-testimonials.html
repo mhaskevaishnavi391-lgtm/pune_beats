@@ -1,0 +1,126 @@
+<section class="manage-page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">TESTIMONIAL MANAGER</p>
+      <h1>MANAGE <span>TESTIMONIALS</span></h1>
+    </div>
+  </div>
+
+  @if (errorMessage()) {
+  <div class="alert alert-error">{{ errorMessage() }}</div>
+  }
+  @if (statusMessage()) {
+  <div class="alert alert-success">{{ statusMessage() }}</div>
+  }
+
+  <form (ngSubmit)="onAddTestimonial()" class="upload-card">
+    <h2>Add Testimonial</h2>
+
+    <div class="form-group">
+      <label for="testimonial-name">Customer Name *</label>
+      <input
+        id="testimonial-name"
+        name="name"
+        type="text"
+        [(ngModel)]="name"
+        placeholder="e.g. Rohan Kulkarni"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="testimonial-feedback">Feedback *</label>
+      <textarea
+        id="testimonial-feedback"
+        name="feedback"
+        rows="3"
+        [(ngModel)]="feedback"
+        placeholder="Enter customer testimonial..."
+        required
+      ></textarea>
+    </div>
+
+    <button type="submit" class="primary-btn" [disabled]="saving()">
+      {{ saving() ? 'Saving...' : 'Publish Testimonial' }}
+    </button>
+  </form>
+
+  @if (editingTestimonial(); as current) {
+  <div class="edit-modal-backdrop" (click)="cancelEdit()">
+    <div class="edit-modal" (click)="$event.stopPropagation()">
+      <h3>Edit Testimonial</h3>
+
+      <div class="form-group">
+        <label for="edit-testimonial-name">Customer Name *</label>
+        <input
+          id="edit-testimonial-name"
+          type="text"
+          [(ngModel)]="editName"
+          name="editName"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="edit-testimonial-feedback">Feedback *</label>
+        <textarea
+          id="edit-testimonial-feedback"
+          rows="4"
+          [(ngModel)]="editFeedback"
+          name="editFeedback"
+          required
+        ></textarea>
+      </div>
+
+      <div class="modal-btns">
+        <button type="button" class="secondary-btn" (click)="cancelEdit()">Cancel</button>
+        <button
+          type="button"
+          class="primary-btn"
+          [disabled]="saving()"
+          (click)="saveEdit()"
+        >
+          {{ saving() ? 'Saving...' : 'Save Changes' }}
+        </button>
+      </div>
+    </div>
+  </div>
+  }
+
+  <div class="items-section">
+    <h2>Customer Testimonials ({{ testimonials().length }})</h2>
+
+    @if (loading()) {
+    <p class="empty-msg">Loading testimonials...</p>
+    } @else if (testimonials().length > 0) {
+    <div class="items-grid">
+      @for (item of testimonials(); track item.id) {
+      <div class="item-card testimonial-card">
+        <div class="item-body">
+          <div class="testimonial-top">
+            <div class="testimonial-avatar">{{ item.name.charAt(0).toUpperCase() }}</div>
+            <div>
+              <h3>{{ item.name }}</h3>
+              <p class="meta-line">{{ item.createdAt }}</p>
+            </div>
+          </div>
+
+          <p class="testimonial-quote">“{{ item.feedback }}”</p>
+
+          <div class="item-actions">
+            <button type="button" class="edit-btn" (click)="startEdit(item)">
+              Edit
+            </button>
+            <button type="button" class="delete-btn" (click)="deleteTestimonial(item)">
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+    } @else {
+    <p class="empty-msg">No customer testimonials found yet.</p>
+    }
+  </div>
+</section>

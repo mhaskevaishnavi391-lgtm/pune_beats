@@ -1,0 +1,55 @@
+<section class="home-hero">
+
+  <div class="hero-content">
+
+    <p class="hero-subtitle">WELCOME TO BEATS BAND</p>
+
+    <h1>
+      FEEL THE <span>MUSIC</span><br>
+      LIVE THE MOMENT
+    </h1>
+
+    <p class="hero-description">
+      Where passion meets music and every beat
+      creates an unforgettable memory.
+      Experience the magic of live performances
+      with BEATS BAND.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#performance" class="explore-btn">
+        Explore Performances
+      </a>
+
+      <a href="#artist" class="artist-btn">
+        Meet Our Artists
+      </a>
+    </div>
+
+  </div>
+
+  <div class="hero-image">
+    <div class="hero-slideshow">
+      @for (slide of slides; track slide.src; let i = $index) {
+      <img
+        [src]="slide.src"
+        [alt]="slide.alt"
+        class="hero-slide"
+        [class.active]="i === activeIndex()"
+      />
+      }
+      <div class="slideshow-dots">
+        @for (slide of slides; track slide.src; let i = $index) {
+        <button
+          type="button"
+          class="dot-btn"
+          [class.active]="i === activeIndex()"
+          (click)="goToSlide(i)"
+          [attr.aria-label]="'Show slide ' + (i + 1)"
+        ></button>
+        }
+      </div>
+    </div>
+  </div>
+
+</section>

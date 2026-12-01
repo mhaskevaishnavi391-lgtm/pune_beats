@@ -1,0 +1,184 @@
+<div class="admin-layout">
+  @if (sidebarOpen()) {
+  <div class="sidebar-backdrop" (click)="closeSidebar()"></div>
+  }
+
+  <aside class="admin-sidebar" [class.open]="sidebarOpen()">
+    <div class="sidebar-brand">
+      <h2>BEATS <span>BAND</span></h2>
+      <p>Admin Studio</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a
+        routerLink="/admin/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-item"
+      >
+        <i class="bi bi-speedometer2"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a routerLink="/admin/photos" routerLinkActive="active" class="nav-item">
+        <i class="bi bi-images"></i>
+        <span>Manage Photos</span>
+      </a>
+
+      <a routerLink="/admin/videos" routerLinkActive="active" class="nav-item">
+        <i class="bi bi-camera-video"></i>
+        <span>Manage Videos</span>
+      </a>
+
+      <a routerLink="/admin/events" routerLinkActive="active" class="nav-item">
+        <i class="bi bi-calendar-event"></i>
+        <span>Manage Past Events</span>
+      </a>
+
+      <a routerLink="/admin/testimonials" routerLinkActive="active" class="nav-item">
+        <i class="bi bi-chat-quote"></i>
+        <span>Manage Testimonials</span>
+      </a>
+
+      <a routerLink="/" class="nav-item public-link">
+        <i class="bi bi-box-arrow-up-right"></i>
+        <span>Public Website</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="admin-user-pill">
+        <i class="bi bi-person-circle"></i>
+        <span>{{ adminEmail() }}</span>
+      </div>
+      <button type="button" class="logout-btn" (click)="onLogout()">
+        <i class="bi bi-box-arrow-right"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        (click)="toggleSidebar()"
+        aria-label="Toggle admin menu"
+      >
+        <i class="bi bi-list"></i>
+      </button>
+
+      <div class="topbar-title">
+        <span>BEATS BAND · Content Manager</span>
+      </div>
+
+      <button type="button" class="topbar-logout-btn" (click)="onLogout()">
+        Logout
+      </button>
+    </header>
+
+    <main class="admin-content">
+      @if (isOverviewRoute()) {
+      <section class="overview-section">
+        <div class="section-banner">
+          <div>
+            <p class="eyebrow">WELCOME BACK</p>
+            <h1>DASHBOARD <span>OVERVIEW</span></h1>
+            <p class="subcopy">
+              Manage your live photos, performance videos, and past events in real time.
+            </p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon photos-icon">
+              <i class="bi bi-images"></i>
+            </div>
+            <div class="stat-meta">
+              <span class="stat-value">{{ totalPhotos() }}</span>
+              <span class="stat-label">Total Photos</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon videos-icon">
+              <i class="bi bi-camera-video"></i>
+            </div>
+            <div class="stat-meta">
+              <span class="stat-value">{{ totalVideos() }}</span>
+              <span class="stat-label">Total Videos</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon events-icon">
+              <i class="bi bi-calendar-event"></i>
+            </div>
+            <div class="stat-meta">
+              <span class="stat-value">{{ totalEvents() }}</span>
+              <span class="stat-label">Total Past Events</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-actions-card">
+          <h2>Quick Actions</h2>
+          <div class="quick-actions-grid">
+            <a routerLink="/admin/photos" class="quick-btn">
+              <i class="bi bi-cloud-arrow-up"></i> Upload Photos
+            </a>
+            <a routerLink="/admin/videos" class="quick-btn">
+              <i class="bi bi-film"></i> Upload Video
+            </a>
+            <a routerLink="/admin/events" class="quick-btn">
+              <i class="bi bi-plus-circle"></i> Add Past Event
+            </a>
+            <a routerLink="/admin/testimonials" class="quick-btn">
+              <i class="bi bi-chat-quote"></i> Manage Testimonials
+            </a>
+          </div>
+        </div>
+
+        <div class="recent-card">
+          <h2>Recent Uploads</h2>
+          @if (recentUploads().length > 0) {
+          <div class="recent-table-wrap">
+            <table class="recent-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Type</th>
+                  <th>Category</th>
+                  <th>Uploaded</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of recentUploads(); track item.id) {
+                <tr>
+                  <td class="title-cell">{{ item.title }}</td>
+                  <td><span class="type-badge">{{ item.type }}</span></td>
+                  <td>{{ item.category }}</td>
+                  <td>{{ formatDate(item.createdAt) }}</td>
+                  <td>
+                    <a [routerLink]="item.route" class="manage-link">Manage →</a>
+                  </td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          } @else {
+          <div class="empty-recent">
+            <p>No Firestore uploads yet. Use the quick actions above to upload your first photo, video, or past event!</p>
+          </div>
+          }
+        </div>
+      </section>
+      }
+
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

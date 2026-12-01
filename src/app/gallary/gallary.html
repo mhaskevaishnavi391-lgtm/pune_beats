@@ -1,0 +1,85 @@
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header">
+    <p class="subtitle">CAPTURED MOMENTS</p>
+    <h2>OUR <span>GALLERY</span></h2>
+    <p class="description">
+      Glimpses of electrifying live concerts, live stage videos, soulful acoustic gigs, and the incredible crowd energy in Pune.
+    </p>
+  </div>
+
+  <!-- Dynamic Category Filter Pills -->
+  <div class="gallery-filter-pills">
+    @for (cat of categories; track cat) {
+    <button
+      class="filter-pill"
+      [class.active]="selectedCategory() === cat"
+      (click)="setCategory(cat)"
+    >
+      {{ cat }}
+    </button>
+    }
+  </div>
+
+  <!-- Dynamic Gallery Grid -->
+  <div class="gallery-grid">
+    @for (item of filteredGallery(); track item.id) {
+    <div class="gallery-card" [class.video-card]="item.mediaType === 'video'" (click)="openLightbox(item)">
+      @if (item.mediaType === 'video') {
+      <video
+        [src]="item.videoUrl + '#t=0.5'"
+        class="gallery-media"
+        muted
+        preload="metadata"
+        playsinline
+        (loadedmetadata)="onVideoMetadata(item.id, $event)"
+      ></video>
+      <div class="video-play-indicator">
+        <span class="play-icon">▶</span>
+      </div>
+      } @else {
+      <img [src]="item.image" [alt]="item.title" class="gallery-media" loading="lazy" />
+      }
+
+      <div class="overlay">
+        <span class="gallery-pop-btn">
+          {{ item.mediaType === 'video' ? '▶ Watch Video' : '✨ View Photo' }}
+        </span>
+      </div>
+    </div>
+    }
+  </div>
+
+  <!-- Interactive Lightbox Modal -->
+  @if (activeLightboxItem(); as current) {
+  <div class="lightbox-backdrop" (click)="closeLightbox()">
+    <div class="lightbox-wrapper" (click)="$event.stopPropagation()">
+      <button class="lightbox-close-btn" (click)="closeLightbox()">✕</button>
+
+      <button class="nav-arrow prev-arrow" (click)="prevImage()">‹</button>
+
+      <div class="lightbox-image-box">
+        @if (current.mediaType === 'video') {
+        <video
+          [src]="current.videoUrl"
+          controls
+          autoplay
+          playsinline
+          class="lightbox-video-player"
+        ></video>
+        } @else {
+        <img [src]="current.image" [alt]="current.title" />
+        }
+
+        <div class="lightbox-caption">
+          <span class="lightbox-badge" [class.video-badge]="current.mediaType === 'video'">
+            {{ current.mediaType === 'video' ? '🎥 ' + current.category : current.category }}
+          </span>
+          <h3>{{ current.title }}</h3>
+        </div>
+      </div>
+
+      <button class="nav-arrow next-arrow" (click)="nextImage()">›</button>
+    </div>
+  </div>
+  }
+</section>

@@ -1,0 +1,274 @@
+.manage-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.eyebrow {
+  color: #ff315c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin: 0 0 6px;
+}
+
+.page-header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(24px, 3vw, 32px);
+  margin: 0;
+}
+
+.page-header h1 span {
+  color: #c084fc;
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.alert-error {
+  background: rgba(225, 29, 72, 0.16);
+  border: 1px solid rgba(255, 49, 92, 0.5);
+  color: #fecdd3;
+}
+
+.alert-success {
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  color: #bbf7d0;
+}
+
+.upload-card,
+.items-section {
+  background: rgba(18, 12, 30, 0.92);
+  border: 1px solid rgba(192, 132, 252, 0.25);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.upload-card h2,
+.items-section h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 18px;
+  margin: 0 0 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e9d5ff;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #0e0917;
+  border: 1px solid #3c2b56;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+}
+
+.preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.preview-video {
+  width: 280px;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #000;
+}
+
+.preview-thumb {
+  width: 160px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(192, 132, 252, 0.4);
+}
+
+.progress-wrap {
+  position: relative;
+  height: 22px;
+  border-radius: 12px;
+  background: #0e0917;
+  border: 1px solid #3c2b56;
+  overflow: hidden;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #9333ea, #ff315c);
+}
+
+.progress-wrap span {
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 12px 24px;
+  border-radius: 26px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #9333ea, #ff315c);
+}
+
+.secondary-btn {
+  background: #2b2140;
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.item-card {
+  background: #120c1f;
+  border: 1px solid rgba(192, 132, 252, 0.24);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.item-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #05030a;
+}
+
+.item-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.cat-pill {
+  align-self: flex-start;
+  background: rgba(147, 51, 234, 0.3);
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  padding: 3px 10px;
+  border-radius: 14px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.item-body h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.item-body p {
+  margin: 0;
+  color: #bfb5d1;
+  font-size: 13px;
+}
+
+.item-actions {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.edit-btn,
+.delete-btn {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.edit-btn {
+  background: rgba(147, 51, 234, 0.35);
+  border: 1px solid #9333ea;
+}
+
+.delete-btn {
+  background: rgba(225, 29, 72, 0.3);
+  border: 1px solid #ff315c;
+}
+
+.edit-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 3, 10, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 2000;
+}
+
+.edit-modal {
+  background: #171026;
+  border: 1px solid rgba(192, 132, 252, 0.4);
+  border-radius: 18px;
+  padding: 24px;
+  max-width: 460px;
+  width: 100%;
+}
+
+.modal-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.empty-msg {
+  color: #bfb5d1;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

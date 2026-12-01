@@ -1,0 +1,138 @@
+<section class="reviews-section">
+  <div class="reviews-header">
+    <p class="subtitle">CLIENT LOVE &amp; FEEDBACK</p>
+    <h2>LATEST <span>TESTIMONIALS</span></h2>
+    <p class="reviews-desc">
+      Real words from families, corporate hosts, and celebration planners who experienced BEATS BAND live.
+    </p>
+
+    <div class="rating-summary">
+      <span class="stars">★★★★★</span>
+      <span class="rating-text">5.0 / 5.0 · 100% Repeat Client Record</span>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    @for (review of reviews(); track review.id) {
+    <article class="review-card">
+      <div class="review-top">
+        <div class="client-avatar">{{ review.clientName.charAt(0).toUpperCase() }}</div>
+        <div class="client-meta">
+          <h3>{{ review.clientName }}</h3>
+          <p>{{ review.occasion }} · {{ review.location }}</p>
+        </div>
+        @if (review.verified) {
+        <span class="verified-badge">
+          <i class="bi bi-whatsapp"></i> Verified
+        </span>
+        }
+      </div>
+
+      <div class="review-stars">
+        @for (star of [1, 2, 3, 4, 5]; track star) {
+        <span [class.filled]="star <= review.rating">★</span>
+        }
+        <span class="review-date">{{ review.date }}</span>
+      </div>
+
+      <p class="review-message">“{{ review.message }}”</p>
+
+      @if (review.screenshot) {
+      <button type="button" class="proof-btn" (click)="openScreenshot(review)">
+        <i class="bi bi-image"></i> View WhatsApp Screenshot
+      </button>
+      }
+
+      @if (!review.verified && review.apiId != null) {
+      <div class="review-card-actions">
+        <button type="button" class="edit-review-btn" (click)="openEditForm(review)">
+          <i class="bi bi-pencil"></i> Edit
+        </button>
+        <button type="button" class="delete-review-btn" (click)="deleteReview(review)">
+          <i class="bi bi-trash"></i> Delete
+        </button>
+      </div>
+      }
+    </article>
+    }
+  </div>
+
+  <div class="video-reviews-block">
+    <h3 class="video-reviews-title">VIDEO <span>TESTIMONIALS</span></h3>
+    <div class="video-reviews-grid">
+      <div class="video-review-card">
+        <video controls preload="metadata" playsinline>
+          <source src="/video/review.mp4" type="video/mp4" />
+          Your browser does not support video.
+        </video>
+        <div class="video-review-caption">Client Video Review 1</div>
+      </div>
+
+      <div class="video-review-card">
+        <video controls preload="metadata" playsinline>
+          <source src="/video/review1.mp4" type="video/mp4" />
+          Your browser does not support video.
+        </video>
+        <div class="video-review-caption">Client Video Review 2</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-actions">
+    <button type="button" class="add-review-btn" (click)="openForm()">
+      <i class="bi bi-chat-heart"></i>
+      Share Your Experience
+    </button>
+  </div>
+
+  <!-- Share Your Experience Popup Modal -->
+  @if (showForm()) {
+  <div class="review-modal-backdrop" (click)="closeForm()">
+    <div class="review-modal" (click)="$event.stopPropagation()">
+      <button type="button" class="review-modal-close" (click)="closeForm()" aria-label="Close popup">✕</button>
+
+      <div class="review-modal-header">
+        <span class="modal-eyebrow">FEEDBACK</span>
+        <h3>{{ editingReviewId() !== null ? 'Edit Feedback' : 'Share Your Experience' }}</h3>
+      </div>
+
+      <form class="review-form" (ngSubmit)="submitReview()">
+        @if (errorMessage()) {
+        <p class="review-form-error">{{ errorMessage() }}</p>
+        }
+        <div class="form-field">
+          <label for="review-name">Name *</label>
+          <input id="review-name" type="text" name="clientName" [(ngModel)]="newReview.clientName"
+            placeholder="Enter your name" required />
+        </div>
+
+        <div class="form-field">
+          <label for="review-feedback">Feedback *</label>
+          <textarea id="review-feedback" name="message" [(ngModel)]="newReview.message" rows="4"
+            placeholder="Share your feedback about BEATS BAND..." required></textarea>
+        </div>
+
+        <div class="modal-form-actions">
+          <button type="button" class="cancel-review-btn" (click)="closeForm()">Cancel</button>
+          <button type="submit" class="submit-review-btn" [disabled]="submitting()">
+            {{ submitting() ? 'Saving...' : (editingReviewId() !== null ? 'Update Feedback' : 'Submit Feedback') }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  }
+
+  <!-- WhatsApp Screenshot Lightbox -->
+  @if (activeScreenshot(); as item) {
+  <div class="proof-backdrop" (click)="closeScreenshot()">
+    <div class="proof-modal" (click)="$event.stopPropagation()">
+      <button type="button" class="proof-close" (click)="closeScreenshot()">✕</button>
+      <img [src]="item.screenshot" [alt]="item.clientName + ' WhatsApp testimonial'" />
+      <div class="proof-caption">
+        <strong>{{ item.clientName }}</strong> — {{ item.occasion }} ({{ item.location }})
+      </div>
+    </div>
+  </div>
+  }
+</section>

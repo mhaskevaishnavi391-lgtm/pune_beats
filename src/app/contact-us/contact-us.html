@@ -1,0 +1,149 @@
+<section class="contact-section" id="contact" [class.in-view]="isVisible()">
+  <div class="contact-header">
+    <p class="subtitle">GET IN TOUCH</p>
+    <h2>CONTACT <span> BEATS BAND </span></h2>
+    <p class="description">
+      Book live performances for your cafe, college fest, wedding, or corporate event in Pune.
+      Connect directly with our Lead Guitarist <strong>Akshay Bansode</strong> or send a booking inquiry below.
+    </p>
+  </div>
+
+  <div class="contact-container">
+    <!-- Contact Info Card (Featuring Guitarist Akshay Bansode) -->
+    <div class="contact-info-card">
+      <div class="artist-highlight">
+        <div class="artist-avatar">🎸</div>
+        <div class="artist-details">
+          <h3>{{ contactPerson.name }}</h3>
+          <p class="role">{{ contactPerson.role }}</p>
+        </div>
+      </div>
+
+      <p class="highlight-desc">
+        Need acoustic melodies, electric guitar solos, or a complete live band setup? Reach out directly to Akshay for
+        dates, sound setup, and custom packages.
+      </p>
+
+      <div class="info-list">
+        <div class="info-item">
+          <span class="icon">📞</span>
+          <div>
+            <span class="info-label">Call / WhatsApp</span>
+            <a [href]="'tel:' + contactPerson.phone" class="info-val">{{ contactPerson.phone }}</a>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="icon">✉️</span>
+          <div>
+            <span class="info-label">Email</span>
+            <a [href]="'mailto:' + contactPerson.email" class="info-val">{{ contactPerson.email }}</a>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="icon">📍</span>
+          <div>
+            <span class="info-label">Location</span>
+            <span class="info-val">{{ contactPerson.location }}</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="icon">⏰</span>
+          <div>
+            <span class="info-label">Available Hours</span>
+            <span class="info-val">Mon – Sun: 10:00 AM – 10:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <a [href]="'https://wa.me/917276672748?text=Hello%20Akshay,%20I%20would%20like%20to%20book%20a%20live%20performance%20with%20Pune%20Beats.'"
+        target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+        💬 Chat on WhatsApp (+91 7276672748)
+      </a>
+    </div>
+
+    <!-- Booking Form Card -->
+    <div class="contact-form-card">
+      <h3>Book an Artist / Send Message</h3>
+
+      @if (submitted && createdInquiry) {
+      <div class="success-message">
+        <span class="success-icon">🎉</span>
+        <h4>Thank you, {{ formData.name }}!</h4>
+        <div class="booking-id-badge">
+          <span>Booking Reference ID:</span>
+          <strong>{{ createdInquiry.id }}</strong>
+        </div>
+        <p class="inquiry-summary">
+          Your inquiry for <strong>{{ formData.artist }}</strong> has been saved.
+          Akshay Bansode will get back to you shortly.
+        </p>
+
+        <a [href]="whatsAppUrl" target="_blank" rel="noopener noreferrer" class="confirm-whatsapp-btn">
+          📲 Send Booking ID via WhatsApp
+        </a>
+
+        <button type="button" class="reset-btn" (click)="resetForm()">Send Another Inquiry</button>
+      </div>
+      } @else {
+      <form (ngSubmit)="onSubmit()" class="booking-form">
+        <div class="form-group">
+          <label for="name">Your Name *</label>
+          <input type="text" id="name" name="name" [(ngModel)]="formData.name" placeholder="e.g. Rahul Patil"
+            required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" [(ngModel)]="formData.phone" placeholder="+91 98765 43210"
+              required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" [(ngModel)]="formData.email" placeholder="you@example.com" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="artist">Select Artist / Performance</label>
+            <select id="artist" name="artist" [(ngModel)]="formData.artist">
+              <optgroup label="Performance Packages">
+                <option value="Solo Guitarist">1) Solo Guitarist (Acoustic)</option>
+                <option value="Duo Band">2) Duo Band (Unplugged)</option>
+                <option value="3 Piece Band">3) 3 Piece Band (Power Trio)</option>
+                <option value="Connect Band">4) Connect Band (Full Concert Ensemble)</option>
+              </optgroup>
+              <optgroup label="Individual Artists">
+                <option value="Guitarist Akshay Bansode">Guitarist Akshay Bansode</option>
+                <option value="Singer Riya Sharma">Singer Riya Sharma</option>
+                <option value="Drummer Punit Varma">Drummer Punit Varma</option>
+                <option value="Keyboard Player Niya Raut">Keyboard Player Niya Raut</option>
+                <option value="Electric Guitarist Poonam Agrawal">Electric Guitarist Poonam Agrawal</option>
+                <option value="Anchor Rishabh Malhotra">Anchor Rishabh Malhotra</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="eventDate">Event Date</label>
+            <input type="date" id="eventDate" name="eventDate" [(ngModel)]="formData.eventDate" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Event Details / Requirements</label>
+          <textarea id="message" name="message" [(ngModel)]="formData.message" rows="4"
+            placeholder="Tell us about the venue, time, audience size, or song requests..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Send Booking Request</button>
+      </form>
+      }
+    </div>
+  </div>
+</section>

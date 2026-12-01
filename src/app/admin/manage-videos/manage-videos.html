@@ -1,0 +1,125 @@
+<section class="manage-page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">VIDEO MANAGER</p>
+      <h1>MANAGE <span>VIDEOS</span></h1>
+    </div>
+  </div>
+
+  @if (errorMessage()) {
+  <div class="alert alert-error">{{ errorMessage() }}</div>
+  }
+  @if (statusMessage()) {
+  <div class="alert alert-success">{{ statusMessage() }}</div>
+  }
+
+  <form (ngSubmit)="onUpload()" class="upload-card">
+    <h2>Upload Performance Video</h2>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="video-title">Video Title</label>
+        <input id="video-title" name="title" type="text" [(ngModel)]="title" placeholder="e.g. Live Concert Stage Show"
+          required />
+      </div>
+
+      <div class="form-group">
+        <label for="video-category">Category</label>
+        <select id="video-category" name="category" [(ngModel)]="category">
+          @for (cat of categories; track cat) {
+          <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="video-desc">Description</label>
+      <textarea id="video-desc" name="description" rows="2" [(ngModel)]="description"
+        placeholder="Describe the performance..."></textarea>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="video-file">Performance Video File</label>
+        <input id="video-file" type="file" accept="video/*" (change)="onVideoSelected($event)" />
+      </div>
+    </div>
+
+    @if (videoPreviewUrl()) {
+    <div class="preview-row">
+      <video [src]="videoPreviewUrl()" controls class="preview-video"></video>
+    </div>
+    }
+
+    @if (uploading()) {
+    <div class="progress-wrap">
+      <div class="progress-bar" [style.width.%]="uploadProgress()"></div>
+      <span>{{ uploadProgress() }}%</span>
+    </div>
+    }
+
+    <button type="submit" class="primary-btn" [disabled]="uploading()">
+      {{ uploading() ? 'Uploading...' : 'Upload Video' }}
+    </button>
+  </form>
+
+  @if (editingVideo(); as current) {
+  <div class="edit-modal-backdrop" (click)="cancelEdit()">
+    <div class="edit-modal" (click)="$event.stopPropagation()">
+      <h3>Edit Video Details</h3>
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" [(ngModel)]="editTitle" name="editTitle" />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select [(ngModel)]="editCategory" name="editCategory">
+          @for (cat of categories; track cat) {
+          <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea rows="3" [(ngModel)]="editDescription" name="editDescription"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Replace Video (Optional)</label>
+        <input type="file" accept="video/*" (change)="onEditVideoSelected($event)" />
+      </div>
+      <div class="modal-btns">
+        <button type="button" class="secondary-btn" (click)="cancelEdit()">Cancel</button>
+        <button type="button" class="primary-btn" (click)="saveEdit()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+  }
+
+  <div class="items-section">
+    <h2>Published Videos ({{ videos().length }})</h2>
+    @if (loading()) {
+    <p class="empty-msg">Loading videos...</p>
+    } @else if (videos().length > 0) {
+    <div class="items-grid">
+      @for (video of videos(); track video.id) {
+      <div class="item-card">
+        <video [src]="video.videoUrl" [poster]="video.thumbnailUrl || ''" controls preload="metadata"
+          class="item-media"></video>
+        <div class="item-body">
+          <span class="cat-pill">{{ video.category }}</span>
+          <h3>{{ video.title }}</h3>
+          <p>{{ video.description || 'No description provided.' }}</p>
+          <div class="item-actions">
+            <button type="button" class="edit-btn" (click)="startEdit(video)">Edit</button>
+            <button type="button" class="delete-btn" (click)="deleteVideo(video)">Delete</button>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+    } @else {
+    <p class="empty-msg">No videos published yet.</p>
+    }
+  </div>
+</section>

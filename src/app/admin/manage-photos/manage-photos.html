@@ -1,0 +1,129 @@
+<section class="manage-page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">GALLERY MANAGER</p>
+      <h1>MANAGE <span>PHOTOS</span></h1>
+    </div>
+  </div>
+
+  @if (errorMessage()) {
+  <div class="alert alert-error">{{ errorMessage() }}</div>
+  }
+  @if (statusMessage()) {
+  <div class="alert alert-success">{{ statusMessage() }}</div>
+  }
+
+  <form (ngSubmit)="onUpload()" class="upload-card">
+    <h2>Upload New Photos</h2>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="photo-title">Photo Title</label>
+        <input id="photo-title" name="title" type="text" [(ngModel)]="title"
+          placeholder="e.g. Live Concert Stage Energy" required />
+      </div>
+
+      <div class="form-group">
+        <label for="photo-category">Category</label>
+        <select id="photo-category" name="category" [(ngModel)]="category">
+          @for (cat of categories; track cat) {
+          <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="photo-desc">Description</label>
+      <textarea id="photo-desc" name="description" rows="2" [(ngModel)]="description"
+        placeholder="Short description of the moment..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="photo-files">Select Photos (Multiple allowed)</label>
+      <input id="photo-files" type="file" accept="image/*" multiple (change)="onFilesSelected($event)" />
+    </div>
+
+    @if (previewUrls().length > 0) {
+    <div class="preview-grid">
+      @for (url of previewUrls(); track url) {
+      <img [src]="url" alt="Upload preview" class="preview-thumb" />
+      }
+    </div>
+    }
+
+    @if (uploading()) {
+    <div class="progress-wrap">
+      <div class="progress-bar" [style.width.%]="uploadProgress()"></div>
+      <span>{{ uploadProgress() }}%</span>
+    </div>
+    }
+
+    <button type="submit" class="primary-btn" [disabled]="uploading()">
+      {{ uploading() ? 'Uploading...' : 'Upload Photos to Gallery' }}
+    </button>
+  </form>
+
+  @if (editingPhoto(); as current) {
+  <div class="edit-modal-backdrop" (click)="cancelEdit()">
+    <div class="edit-modal" (click)="$event.stopPropagation()">
+      <h3>Edit Photo Details</h3>
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" [(ngModel)]="editTitle" name="editTitle" />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select [(ngModel)]="editCategory" name="editCategory">
+          @for (cat of categories; track cat) {
+          <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea rows="3" [(ngModel)]="editDescription" name="editDescription"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Replace Image (Optional)</label>
+        <input type="file" accept="image/*" (change)="onEditPhotoSelected($event)" />
+      </div>
+      @if (editPreviewUrl()) {
+      <div class="preview-grid">
+        <img [src]="editPreviewUrl()" alt="Edit photo preview" class="preview-thumb" />
+      </div>
+      }
+      <div class="modal-btns">
+        <button type="button" class="secondary-btn" (click)="cancelEdit()">Cancel</button>
+        <button type="button" class="primary-btn" (click)="saveEdit()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+  }
+
+  <div class="items-section">
+    <h2>Published Photos ({{ photos().length }})</h2>
+    @if (loading()) {
+    <p class="empty-msg">Loading photos...</p>
+    } @else if (photos().length > 0) {
+    <div class="items-grid">
+      @for (photo of photos(); track photo.id) {
+      <div class="item-card">
+        <img [src]="photo.imageUrl" [alt]="photo.title" class="item-media" />
+        <div class="item-body">
+          <span class="cat-pill">{{ photo.category }}</span>
+          <h3>{{ photo.title }}</h3>
+          <p>{{ photo.description || 'No description provided.' }}</p>
+          <div class="item-actions">
+            <button type="button" class="edit-btn" (click)="startEdit(photo)">Edit</button>
+            <button type="button" class="delete-btn" (click)="deletePhoto(photo)">Delete</button>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+    } @else {
+    <p class="empty-msg">No photos published yet.</p>
+    }
+  </div>
+</section>

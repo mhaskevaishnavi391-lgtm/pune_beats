@@ -1,0 +1,46 @@
+<nav class="navbar">
+
+  <!-- LOGO -->
+  <a href="#home" class="logo" (click)="closeMenu()">
+    <span class="logo-icon">
+      <i class="bi bi-soundwave"></i>
+    </span>
+
+    <span class="logo-text">
+      BEATS<span class="purple">BAND</span>
+      <small>FEEL THE MUSIC</small>
+    </span>
+  </a>
+
+  <!-- MOBILE MENU BUTTON -->
+  <input type="checkbox" id="menu-toggle" [checked]="menuOpen()" (change)="toggleMenu()">
+
+  <label for="menu-toggle" class="menu-btn" aria-label="Toggle navigation menu">
+    <i class="bi" [class.bi-list]="!menuOpen()" [class.bi-x-lg]="menuOpen()"></i>
+  </label>
+
+  <!-- NAVIGATION -->
+  <ul class="nav-links">
+
+    <li><a href="#home" (click)="closeMenu()">Home</a></li>
+    <li><a href="#about" (click)="closeMenu()">About Us</a></li>
+    <li><a href="#performance" (click)="closeMenu()">Performance</a></li>
+    <li><a href="#artist" (click)="closeMenu()">Artist</a></li>
+    <li><a href="#gallery" (click)="closeMenu()">Gallery</a></li>
+    <li><a href="#events" (click)="closeMenu()">Past Events</a></li>
+    <li><a href="#review" (click)="closeMenu()">Review</a></li>
+    <li><a href="admin/login" (click)="closeMenu()">Admin Login</a></li>
+
+    <li class="mobile-book">
+      <a href="#contact" (click)="closeMenu()">Book Now</a>
+    </li>
+
+  </ul>
+
+  <!-- BOOK BUTTON -->
+  <a href="#contact" class="book-btn">
+    Book Now
+    <i class="bi bi-arrow-up-right"></i>
+  </a>
+
+</nav>

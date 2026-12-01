@@ -1,0 +1,316 @@
+.artist-section {
+  background: transparent;
+  border-top: 1px solid rgba(192, 132, 252, 0.18);
+  color: white;
+  padding: 34px 4%;
+}
+
+.artist-heading {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 22px;
+}
+
+.artist-heading p:first-child {
+  color: #ff315c;
+  letter-spacing: 5px;
+  font-weight: 700;
+  font-size: 13px;
+  margin: 0 0 14px;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(255, 49, 92, 0.5);
+}
+
+.artist-heading h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(30px, 4.5vw, 44px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 0 0 18px;
+  color: #ffffff;
+}
+
+.artist-heading h2 span {
+  color: #ff315c;
+  text-shadow: 0 0 18px rgba(229, 9, 63, 0.75), 0 0 36px rgba(168, 85, 247, 0.45);
+}
+
+.artist-heading p:last-child {
+  color: #d4cde0;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.artist-container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.artist-card {
+  background: rgba(24, 15, 36, 0.85);
+  border: 1px solid #392747;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  cursor: pointer;
+}
+
+.artist-card:hover,
+.artist-card.selected {
+  transform: translateY(-10px);
+  border-color: #ff315c;
+  box-shadow: 0 12px 32px rgba(168, 85, 247, 0.45), 0 0 22px rgba(255, 49, 92, 0.28);
+}
+
+.artist-img-box {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #0d0815;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.img-blur-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(18px) brightness(0.5);
+  transform: scale(1.15);
+  z-index: 0;
+}
+
+.img-fit {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.5s;
+}
+
+.artist-card > img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: 0.5s;
+}
+
+.artist-card:hover > img,
+.artist-card:hover .img-fit {
+  transform: scale(1.05);
+}
+
+.artist-info {
+  padding: 18px;
+  text-align: left;
+  border-top: 1px solid rgba(192, 132, 252, 0.2);
+  background: linear-gradient(180deg, rgba(28, 17, 42, 0.9) 0%, rgba(16, 10, 24, 0.95) 100%);
+}
+
+.artist-info .role-label {
+  color: #c084fc;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.artist-info h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  margin: 8px 0 8px;
+  background: linear-gradient(90deg, #ffffff 0%, #e9d5ff 55%, #ff315c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: transform 0.3s ease;
+}
+
+.artist-info p {
+  color: #c8c2d0;
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.artist-name-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 8px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(192, 132, 252, 0.55);
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.28), rgba(229, 9, 63, 0.25));
+  color: #ffffff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.artist-name-btn:hover {
+  background: linear-gradient(135deg, #9333ea, #ff315c);
+  border-color: #ff315c;
+  box-shadow: 0 0 16px rgba(255, 49, 92, 0.45);
+  transform: translateY(-1px);
+}
+
+.artist-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 3, 10, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 2500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.artist-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  background: linear-gradient(165deg, #1b122b 0%, #100a1b 100%);
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 32px rgba(147, 51, 234, 0.28);
+}
+
+.artist-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(192, 132, 252, 0.5);
+  background: rgba(12, 8, 20, 0.85);
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.artist-modal-media {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  background: #0d0815;
+  border-bottom: 1px solid rgba(192, 132, 252, 0.22);
+}
+
+.artist-modal-body {
+  padding: 24px;
+  text-align: left;
+}
+
+.artist-modal-body .role-label {
+  color: #ff315c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.artist-modal-body h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  margin: 8px 0 12px;
+  color: #ffffff;
+}
+
+.artist-modal-desc {
+  color: #d8cfe6;
+  font-size: 14.5px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.artist-modal-highlights {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  color: #cfc4e0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.artist-modal-highlights li::marker {
+  color: #ff315c;
+}
+
+.artist-modal-actions {
+  margin-top: 22px;
+}
+
+.artist-modal-cta {
+  display: inline-block;
+  padding: 11px 24px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #9333ea, #ff315c);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.artist-highlights {
+  margin: 10px 0 0;
+  padding-left: 16px;
+  color: #d8cfe6;
+  font-size: 12px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.artist-highlights li::marker {
+  color: #ff315c;
+}
+
+.artist-card:hover .artist-info h3,
+.artist-card.selected .artist-info h3 {
+  transform: translateX(4px);
+  background: linear-gradient(90deg, #ff315c 0%, #c084fc 55%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (max-width: 1200px) {
+  .artist-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .artist-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .artist-container {
+    grid-template-columns: 1fr;
+  }
+}

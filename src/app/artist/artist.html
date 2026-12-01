@@ -1,0 +1,76 @@
+<section class="artist-section" id="artist">
+
+  <div class="artist-heading">
+    <p>MEET OUR TALENT</p>
+    <h2>OUR <span>ARTISTS</span></h2>
+    <p>Discover the talented musicians, singers, anchors, and sound specialists behind unforgettable performances.</p>
+  </div>
+
+  <div class="artist-container">
+    @for (card of artistCards; track $index) {
+    <div class="artist-card" [class.selected]="selectedIndex() === $index" (click)="selectCard($index)">
+      @if (card.useBlurFit) {
+      <div class="artist-img-box">
+        <img [src]="card.image" alt="" class="img-blur-bg" aria-hidden="true">
+        <img [src]="card.image" [alt]="card.alt" class="img-fit">
+      </div>
+      } @else {
+      <img [src]="card.image" [alt]="card.alt">
+      }
+      <div class="artist-info">
+        <span class="role-label">{{ card.roleLabel }}</span>
+        <h3>{{ card.title }}</h3>
+        @if (card.toggleName) {
+        <button type="button" class="artist-name-btn" (click)="openArtistModal(card, $event)">
+          {{ card.toggleName }} →
+        </button>
+        } @else {
+        <p>{{ card.description }}</p>
+        @if (card.highlights?.length) {
+        <ul class="artist-highlights">
+          @for (item of card.highlights; track item) {
+          <li>{{ item }}</li>
+          }
+        </ul>
+        }
+        }
+      </div>
+    </div>
+    }
+  </div>
+
+  @if (activeModalCard(); as modalCard) {
+  <div class="artist-modal-backdrop" (click)="closeArtistModal()">
+    <div class="artist-modal-content" (click)="$event.stopPropagation()">
+      <button type="button" class="artist-modal-close" (click)="closeArtistModal()" aria-label="Close popup">✕</button>
+
+      <div class="artist-modal-media">
+        @if (modalCard.useBlurFit) {
+        <img [src]="modalCard.image" alt="" class="img-blur-bg" aria-hidden="true">
+        <img [src]="modalCard.image" [alt]="modalCard.alt" class="img-fit">
+        } @else {
+        <img [src]="modalCard.image" [alt]="modalCard.alt" class="img-fit">
+        }
+      </div>
+
+      <div class="artist-modal-body">
+        <span class="role-label">{{ modalCard.roleLabel }}</span>
+        <h3>{{ modalCard.title }}</h3>
+        <p class="artist-modal-desc">{{ modalCard.description }}</p>
+
+        @if (modalCard.highlights?.length) {
+        <ul class="artist-modal-highlights">
+          @for (item of modalCard.highlights; track item) {
+          <li>{{ item }}</li>
+          }
+        </ul>
+        }
+
+        <div class="artist-modal-actions">
+          <a href="#contact" class="artist-modal-cta" (click)="closeArtistModal()">Book This Artist</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+</section>

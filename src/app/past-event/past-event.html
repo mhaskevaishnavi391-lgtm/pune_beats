@@ -1,0 +1,135 @@
+<section class="events-section" id="events">
+  <div class="events-header">
+    <p class="subtitle">OUR MEMORIES</p>
+    <h2>PAST <span>EVENTS</span></h2>
+    <p class="description">
+      Explore our live concerts, cultural dawn performances, corporate galas, and recording sessions across Pune.
+    </p>
+  </div>
+
+  <!-- Dynamic Search & Filter Controls -->
+  <div class="filter-controls-container">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)"
+        placeholder="Search by event, location (e.g. Sarasbaug, JW Marriott, Rock)..."
+      />
+      @if (searchQuery()) {
+      <button class="clear-search-btn" (click)="clearSearch()">✕</button>
+      }
+    </div>
+
+    <div class="category-pills">
+      @for (cat of categories; track cat) {
+      <button
+        class="category-btn"
+        [class.active]="selectedCategory() === cat"
+        (click)="setCategory(cat)"
+      >
+        {{ cat }}
+      </button>
+      }
+    </div>
+
+    <div class="results-meta">
+      <span>Showing {{ filteredEvents().length }} of {{ allEvents().length }} events</span>
+    </div>
+  </div>
+
+  <!-- Dynamic Events Grid -->
+  @if (filteredEvents().length > 0) {
+  <div class="events-container">
+    @for (event of filteredEvents(); track event.id) {
+    <div class="event-card" (click)="openEventDetails(event)">
+      <div class="card-image-wrapper">
+        @if (event.videoUrl) {
+        <video [src]="event.videoUrl + '#t=0.5'" muted preload="metadata" playsinline class="event-card-video"></video>
+        } @else {
+        <img [src]="event.image" [alt]="event.name" loading="lazy" />
+        }
+        <div class="view-overlay">
+          <span>{{ event.videoUrl ? '▶ Watch Event Video' : '✨ View Event Details' }}</span>
+        </div>
+      </div>
+
+      <div class="event-info">
+        <h3>{{ event.name }}</h3>
+        <div class="event-meta-list">
+          <p class="event-date">📅 {{ event.date }}</p>
+          <p class="event-location">📍 {{ event.location }}</p>
+        </div>
+        @if (event.description) {
+        <p class="event-desc-snippet">{{ event.description }}</p>
+        }
+        <div class="event-card-footer">
+          <span class="event-cta-link">{{ event.videoUrl ? 'Watch Video' : 'Explore Highlights' }}</span>
+          <span class="event-cta-arrow">→</span>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+  } @else {
+  <div class="no-results">
+    <p class="no-icon">🎵</p>
+    <h3>No events found matching your search.</h3>
+    <p>Try searching for a different keyword or select "All" categories.</p>
+    <button class="reset-filter-btn" (click)="setCategory('All'); clearSearch()">Reset Filters</button>
+  </div>
+  }
+
+  <!-- Interactive Event Details Modal -->
+  @if (activeModalEvent(); as modalEvent) {
+  <div class="modal-backdrop" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="close-modal-btn" (click)="closeModal()">✕</button>
+
+      <div class="modal-header-image">
+        @if (modalEvent.videoUrl) {
+        <video [src]="modalEvent.videoUrl" controls autoplay playsinline class="modal-video-player"></video>
+        } @else {
+        <img [src]="modalEvent.image" [alt]="modalEvent.name" />
+        }
+        <span class="modal-category">{{ modalEvent.category }}</span>
+      </div>
+
+      <div class="modal-body">
+        <h2>{{ modalEvent.name }}</h2>
+        <div class="modal-meta">
+          <span>📅 {{ modalEvent.date }}</span>
+          <span>📍 {{ modalEvent.location }}</span>
+        </div>
+
+        @if (modalEvent.description) {
+        <p class="modal-desc">{{ modalEvent.description }}</p>
+        }
+
+        @if (modalEvent.highlights && modalEvent.highlights.length > 0) {
+        <div class="modal-highlights">
+          <h4>Event Highlights:</h4>
+          <ul>
+            @for (hl of modalEvent.highlights; track hl) {
+            <li>✓ {{ hl }}</li>
+            }
+          </ul>
+        </div>
+        }
+
+        <div class="modal-actions">
+          <a
+            href="https://wa.me/917276672748?text=Hello%20Akshay,%20I%20am%20interested%20in%20booking%20a%20similar%20event%20like%20{{ modalEvent.name }}."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inquire-similar-btn"
+          >
+            💬 Inquire for Similar Event
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+</section>

@@ -1,0 +1,355 @@
+.contact-section {
+  background: transparent;
+  color: white;
+  padding: 34px 6%;
+  border-top: 1px solid rgba(192, 132, 252, 0.18);
+  overflow-x: hidden;
+}
+
+.contact-header {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 22px auto;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.contact-section.in-view .contact-header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.subtitle {
+  color: #c084fc;
+  letter-spacing: 3px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.contact-header h2 {
+  font-size: 38px;
+  margin: 15px 0;
+  font-weight: 800;
+}
+
+.contact-header h2 span {
+  color: #b44cff;
+}
+
+.description {
+  color: #bbbbbb;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Contact Info Card (slides in from left) */
+.contact-info-card {
+  background: #171322;
+  border: 1px solid #2d243a;
+  border-radius: 20px;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateX(-45px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-section.in-view .contact-info-card {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.artist-highlight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #2d243a;
+}
+
+.artist-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #9333ea, #c026d3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(147, 51, 234, 0.4);
+}
+
+.artist-details h3 {
+  margin: 0;
+  font-size: 24px;
+  color: white;
+}
+
+.artist-details .role {
+  margin: 4px 0 0 0;
+  color: #c084fc;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.highlight-desc {
+  color: #cccccc;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 5px 0;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.info-item .icon {
+  font-size: 20px;
+  margin-top: 2px;
+}
+
+.info-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.info-label {
+  font-size: 12px;
+  color: #9e94b2;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.info-val {
+  color: #ffffff;
+  font-size: 15px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.info-val:hover {
+  color: #c084fc;
+}
+
+.whatsapp-btn {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #25d366;
+  color: white;
+  text-decoration: none;
+  padding: 14px 20px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 15px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+}
+
+/* Booking Form Card (slides in from right) */
+.contact-form-card {
+  background: #171322;
+  border: 1px solid #2d243a;
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateX(45px);
+  transition: opacity 0.65s ease 0.1s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.contact-section.in-view .contact-form-card {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.contact-form-card h3 {
+  margin: 0 0 24px 0;
+  font-size: 22px;
+  color: white;
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  color: #c4b5d5;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: #0f0c18;
+  border: 1px solid #34284b;
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.25s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #b44cff;
+}
+
+.submit-btn {
+  background: linear-gradient(90deg, #9333ea, #c026d3);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(147, 51, 234, 0.4);
+}
+
+.success-message {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.success-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.success-message h4 {
+  font-size: 24px;
+  margin: 0 0 10px 0;
+  color: white;
+}
+
+.success-message p {
+  color: #bbbbbb;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.booking-id-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #231938;
+  border: 1px solid #b44cff;
+  color: #f3e8ff;
+  padding: 8px 18px;
+  border-radius: 20px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.booking-id-badge strong {
+  color: #b44cff;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.confirm-whatsapp-btn {
+  display: inline-block;
+  background: #25d366;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 30px;
+  margin-bottom: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+.confirm-whatsapp-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+}
+
+.reset-btn {
+  display: block;
+  margin: 0 auto;
+  background: transparent;
+  color: #c084fc;
+  border: 1px solid #9333ea;
+  border-radius: 25px;
+  padding: 10px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.reset-btn:hover {
+  background: rgba(147, 51, 234, 0.2);
+}
+
+@media (max-width: 868px) {
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-section {
+    padding: 60px 5%;
+  }
+}

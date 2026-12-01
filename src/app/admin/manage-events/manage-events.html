@@ -1,0 +1,149 @@
+<section class="manage-page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">EVENT MANAGER</p>
+      <h1>MANAGE <span>PAST EVENTS</span></h1>
+    </div>
+  </div>
+
+  @if (errorMessage()) {
+  <div class="alert alert-error">{{ errorMessage() }}</div>
+  }
+  @if (statusMessage()) {
+  <div class="alert alert-success">{{ statusMessage() }}</div>
+  }
+
+  <form (ngSubmit)="onAddEvent()" class="upload-card">
+    <h2>Add Past Event</h2>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="event-name">Event Name *</label>
+        <input id="event-name" name="event_name" type="text" [(ngModel)]="event_name"
+          placeholder="e.g. Corporate Annual Gala" required />
+      </div>
+
+      <div class="form-group">
+        <label for="event-category">Category *</label>
+        <select id="event-category" name="category" [(ngModel)]="category">
+          @for (cat of categories; track cat) {
+          <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="event-date">Event Date *</label>
+        <input id="event-date" name="event_date" type="date" [(ngModel)]="event_date" required />
+      </div>
+
+      <div class="form-group">
+        <label for="event-photo">Event Image *</label>
+        <input id="event-photo" type="file" accept="image/*, video/*" (change)="onPhotoSelected($event)" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="event-desc">Description</label>
+      <textarea id="event-desc" name="description" rows="3" [(ngModel)]="description"
+        placeholder="Describe the event highlights and atmosphere..."></textarea>
+    </div>
+
+    @if (previewUrl()) {
+    <div class="preview-box">
+      @if (previewIsVideo()) {
+      <video [src]="previewUrl()" controls muted playsinline class="preview-thumb"></video>
+      } @else {
+      <img [src]="previewUrl()" alt="Event preview" class="preview-thumb" />
+      }
+    </div>
+    }
+
+    @if (uploading()) {
+    <div class="progress-wrap">
+      <div class="progress-bar" [style.width.%]="uploadProgress()"></div>
+      <span>{{ uploadProgress() }}%</span>
+    </div>
+    }
+
+    <button type="submit" class="primary-btn" [disabled]="uploading()">
+      {{ uploading() ? 'Publishing...' : 'Publish Past Event' }}
+    </button>
+  </form>
+
+  @if (editingEvent(); as current) {
+  <div class="edit-modal-backdrop" (click)="cancelEdit()">
+    <div class="edit-modal" (click)="$event.stopPropagation()">
+      <h3>Edit Past Event</h3>
+      <div class="form-group">
+        <label>Event Name *</label>
+        <input type="text" [(ngModel)]="editName" name="editName" />
+      </div>
+      <div class="form-group">
+        <label>Category *</label>
+        <select [(ngModel)]="editCategory" name="editCategory">
+          @for (cat of categories; track cat) {
+          <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Event Date *</label>
+        <input type="date" [(ngModel)]="editDate" name="editDate" />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea rows="3" [(ngModel)]="editDescription" name="editDescription"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Replace Image / Video (Optional)</label>
+        <input type="file" accept="image/*,video/*" (change)="onEditPhotoSelected($event)" />
+      </div>
+      @if (editPreviewUrl()) {
+      <div class="preview-box">
+        @if (editPreviewIsVideo()) {
+        <video [src]="editPreviewUrl()" controls muted playsinline class="preview-thumb"></video>
+        } @else {
+        <img [src]="editPreviewUrl()" alt="Edit event preview" class="preview-thumb" />
+        }
+      </div>
+      }
+      <div class="modal-btns">
+        <button type="button" class="secondary-btn" (click)="cancelEdit()">Cancel</button>
+        <button type="button" class="primary-btn" (click)="saveEdit()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+  }
+
+  <div class="items-section">
+    <h2>Published Past Events ({{ events().length }})</h2>
+    @if (loading()) {
+    <p class="empty-msg">Loading past events...</p>
+    } @else if (events().length > 0) {
+    <div class="items-grid">
+      @for (ev of events(); track ev.id) {
+      <div class="item-card">
+        @if (isVideoUrl(ev.imageUrl)) {
+        <video [src]="ev.imageUrl" controls preload="metadata" playsinline class="item-media"></video>
+        } @else {
+        <img [src]="ev.imageUrl" [alt]="ev.name" class="item-media" />
+        }
+        <div class="item-body">
+          <span class="cat-pill">{{ ev.category }}</span>
+          <h3>{{ ev.name }}</h3>
+          <p class="meta-line">📅 {{ ev.date }}</p>
+          <p>{{ ev.description || 'No description provided.' }}</p>
+          <div class="item-actions">
+            <button type="button" class="edit-btn" (click)="startEdit(ev)">Edit</button>
+            <button type="button" class="delete-btn" (click)="deleteEvent(ev)">Delete</button>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+    } @else {
+    <p class="empty-msg">No past events published yet.</p>
+    }
+  </div>
+</section>

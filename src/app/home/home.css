@@ -1,0 +1,165 @@
+.home-hero {
+  min-height: 90vh;
+  background: #110d1a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 70px 8%;
+  gap: 40px;
+  overflow: hidden;
+}
+
+.hero-content {
+  flex: 1;
+  color: white;
+  max-width: 600px;
+}
+
+.hero-subtitle {
+  color: #d879ff;
+  letter-spacing: 5px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.hero-content h1 {
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 900;
+  line-height: 1.15;
+  margin: 25px 0;
+}
+
+.hero-content h1 span {
+  color: #c084fc;
+  text-shadow: 0 0 20px #a855f7;
+}
+
+.hero-description {
+  color: #ddd;
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 480px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.hero-buttons a {
+  text-decoration: none;
+  padding: 14px 22px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.explore-btn {
+  background: #9333ea;
+  color: white;
+}
+
+.explore-btn:hover {
+  background: #c084fc;
+  transform: translateY(-4px);
+}
+
+.artist-btn {
+  border: 1px solid #c084fc;
+  color: white;
+}
+
+.artist-btn:hover {
+  background: #9333ea;
+}
+
+.hero-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-slideshow {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  filter: drop-shadow(0 0 25px #a855f766);
+  animation: guitarFloat 4s ease-in-out infinite;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0;
+  transition: opacity 0.7s ease-in-out;
+  pointer-events: none;
+}
+
+.hero-slide.active {
+  opacity: 1;
+}
+
+.slideshow-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.dot-btn {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.dot-btn.active {
+  background: #ff315c;
+  transform: scale(1.2);
+}
+
+@keyframes guitarFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (max-width: 768px) {
+  .home-hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 6%;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-slideshow {
+    max-width: 340px;
+  }
+}
