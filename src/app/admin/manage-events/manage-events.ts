@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Api } from '../../services/api';
 import { EventItem } from '../../models/event.model';
 import { EventService } from '../../services/event.service';
 
@@ -12,6 +13,7 @@ import { EventService } from '../../services/event.service';
 })
 export class ManageEvents implements OnInit {
   private eventService = inject(EventService);
+  private api = inject(Api);
 
   readonly events = this.eventService.events;
   readonly loading = this.eventService.loading;
@@ -128,12 +130,36 @@ export class ManageEvents implements OnInit {
     this.editDescription = ev.description;
     this.editPhotoFile = null;
     this.editPreviewUrl.set(ev.imageUrl);
+    this.editPreviewIsVideo.set(this.isVideoUrl(ev.imageUrl));
+
+    const numericId = Number(ev.id);
+    if (Number.isFinite(numericId)) {
+      this.api.getSinglePastEvent(numericId).subscribe({
+        next: (res) => {
+          const item = res?.data ?? res;
+          if (!item || this.editingEvent()?.id !== ev.id) {
+            return;
+          }
+          this.editName = String(item?.event_name ?? item?.name ?? ev.name);
+          this.editCategory = String(item?.category ?? ev.category);
+          this.editDate = String(item?.event_date ?? item?.date ?? ev.date);
+          this.editDescription = String(item?.description ?? ev.description ?? '');
+          const mediaUrl = String(item?.event_image ?? item?.image ?? item?.imageUrl ?? ev.imageUrl);
+          this.editPreviewUrl.set(mediaUrl);
+          this.editPreviewIsVideo.set(this.isVideoUrl(mediaUrl));
+        },
+        error: () => {
+          // Keep prefilled values if single-event fetch fails
+        },
+      });
+    }
   }
 
   cancelEdit() {
     this.editingEvent.set(null);
     this.editPhotoFile = null;
     this.editPreviewUrl.set('');
+    this.editPreviewIsVideo.set(false);
   }
 
   async saveEdit() {

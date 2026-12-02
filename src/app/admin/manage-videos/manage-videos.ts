@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Api } from '../../services/api';
 import { VideoItem } from '../../models/video.model';
 import { VideoService } from '../../services/video.service';
 
@@ -12,6 +13,7 @@ import { VideoService } from '../../services/video.service';
 })
 export class ManageVideos implements OnInit {
   private videoService = inject(VideoService);
+  private api = inject(Api);
 
   readonly videos = this.videoService.videos;
   readonly loading = this.videoService.loading;
@@ -101,17 +103,40 @@ export class ManageVideos implements OnInit {
     }
   }
 
+  readonly editPreviewUrl = signal('');
+
   startEdit(video: VideoItem) {
     this.editingVideo.set(video);
     this.editTitle = video.title;
     this.editDescription = video.description;
     this.editCategory = video.category;
     this.editVideoFile = null;
+    this.editPreviewUrl.set(video.videoUrl);
+
+    const numericId = Number(video.id);
+    if (Number.isFinite(numericId)) {
+      this.api.getVideoById(numericId).subscribe({
+        next: (res) => {
+          const item = res?.data ?? res;
+          if (!item || this.editingVideo()?.id !== video.id) {
+            return;
+          }
+          this.editTitle = String(item?.title ?? video.title);
+          this.editDescription = String(item?.description ?? video.description ?? '');
+          this.editCategory = String(item?.category ?? video.category);
+          this.editPreviewUrl.set(String(item?.video ?? item?.videoUrl ?? video.videoUrl));
+        },
+        error: () => {
+          // Keep prefilled values if single-video fetch fails
+        },
+      });
+    }
   }
 
   cancelEdit() {
     this.editingVideo.set(null);
     this.editVideoFile = null;
+    this.editPreviewUrl.set('');
   }
 
   async saveEdit() {

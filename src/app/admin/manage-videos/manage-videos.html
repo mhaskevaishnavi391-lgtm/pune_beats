@@ -88,6 +88,11 @@
         <label>Replace Video (Optional)</label>
         <input type="file" accept="video/*" (change)="onEditVideoSelected($event)" />
       </div>
+      @if (editPreviewUrl()) {
+      <div class="preview-box">
+        <video [src]="editPreviewUrl()" controls muted playsinline class="preview-thumb"></video>
+      </div>
+      }
       <div class="modal-btns">
         <button type="button" class="secondary-btn" (click)="cancelEdit()">Cancel</button>
         <button type="button" class="primary-btn" (click)="saveEdit()">Save Changes</button>

@@ -1,5 +1,4 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { BandService } from '../services/band.service';
 import { PhotoService } from '../services/photo.service';
 import { VideoService } from '../services/video.service';
 import { GalleryItem } from '../models/band.models';
@@ -11,7 +10,6 @@ import { GalleryItem } from '../models/band.models';
   templateUrl: './gallary.html',
 })
 export class Gallary implements OnInit {
-  private bandService = inject(BandService);
   private photoService = inject(PhotoService);
   private videoService = inject(VideoService);
 
@@ -37,19 +35,7 @@ export class Gallary implements OnInit {
       mediaType: 'video',
     }));
 
-    const staticImages: GalleryItem[] = [
-      { id: 'static-img-1', title: 'Live Concert - Chate Campus', category: 'Images', image: 'assets/image/gallery-1.jpg', mediaType: 'image' },
-      { id: 'static-img-2', title: 'Valentines Vibes - Thirsty Tiger', category: 'Images', image: 'assets/image/gallery-2.jpg', mediaType: 'image' },
-      { id: 'static-img-3', title: 'The Musical Beings Live Concert', category: 'Images', image: 'assets/image/gallery-3.jpg', mediaType: 'image' },
-      { id: 'static-img-4', title: 'Strings & Soul Acoustic Evening', category: 'Images', image: 'assets/image/gallery-4.jpg', mediaType: 'image' },
-      { id: 'static-img-5', title: 'Melodies of Empowerment', category: 'Images', image: 'assets/image/gallery-5.jpg', mediaType: 'image' },
-      { id: 'static-img-6', title: 'Clover Park Diwali Celebration', category: 'Images', image: 'assets/image/gallery-6.jpg', mediaType: 'image' },
-      { id: 'static-img-7', title: 'Friday Night - Akshay Bansode', category: 'Images', image: 'assets/image/gallery-7.jpg', mediaType: 'image' },
-    ];
-
-    return [...apiPhotos, ...apiVideos, ...staticImages, ...this.bandService.gallery()].filter(
-      (item) => (item.mediaType === 'video' ? Boolean(item.videoUrl?.trim()) : Boolean(item.image?.trim()))
-    );
+    return [...apiPhotos, ...apiVideos];
   });
   readonly selectedCategory = signal<string>('All');
   readonly activeLightboxItem = signal<GalleryItem | null>(null);

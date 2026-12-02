@@ -24,8 +24,11 @@ export class AuthService {
   readonly currentUser = signal<AdminUser | null>(this.loadSession());
   readonly authReady = signal<boolean>(true);
   readonly isAuthenticated = computed(
-    () => this.currentUser() !== null && Boolean(this.getAccessToken())
+    () =>
+      this.currentUser() !== null &&
+      (Boolean(this.getAccessToken()) || Boolean(this.getRefreshToken()))
   );
+  private refreshPromise: Promise<string | null> | null = null;
 
   private isTokenExpired(token: string): boolean {
     try {
@@ -54,7 +57,12 @@ export class AuthService {
     try {
       const raw = localStorage.getItem(ADMIN_KEY);
       const access = localStorage.getItem(ACCESS_TOKEN_KEY);
-      if (!raw || !access || this.isTokenExpired(access)) {
+      const refresh = localStorage.getItem(REFRESH_TOKEN_KEY);
+      if (!raw || (!access && !refresh)) {
+        this.clearStorage();
+        return null;
+      }
+      if (access && this.isTokenExpired(access) && (!refresh || this.isTokenExpired(refresh))) {
         this.clearStorage();
         return null;
       }
@@ -67,16 +75,47 @@ export class AuthService {
   getAccessToken(): string | null {
     try {
       const token = localStorage.getItem(ACCESS_TOKEN_KEY);
-      if (!token) return null;
-      if (this.isTokenExpired(token)) {
-        this.clearStorage();
-        this.currentUser.set(null);
+      if (!token || this.isTokenExpired(token)) {
         return null;
       }
       return token;
     } catch {
       return null;
     }
+  }
+
+  async refreshAccessToken(): Promise<string | null> {
+    if (this.refreshPromise) {
+      return this.refreshPromise;
+    }
+
+    const refresh = this.getRefreshToken();
+    if (!refresh || this.isTokenExpired(refresh)) {
+      return null;
+    }
+
+    this.refreshPromise = (async () => {
+      try {
+        const res = await firstValueFrom(this.api.refreshAdminToken(refresh));
+        const payload = res?.data ?? res;
+        const newAccess = payload?.access ?? payload?.access_token ?? payload?.token;
+        const newRefresh = payload?.refresh ?? payload?.refresh_token;
+        if (!newAccess) {
+          return null;
+        }
+        localStorage.setItem(ACCESS_TOKEN_KEY, newAccess);
+        if (newRefresh) {
+          localStorage.setItem(REFRESH_TOKEN_KEY, newRefresh);
+        }
+        return newAccess;
+      } catch {
+        return null;
+      } finally {
+        this.refreshPromise = null;
+      }
+    })();
+
+    return this.refreshPromise;
   }
 
   getRefreshToken(): string | null {

@@ -18,6 +18,10 @@ export class Api {
         return this.http.post<any>(`${this.apiBaseUrl}/admin/login/`, credentials);
     }
 
+    refreshAdminToken(refresh: string) {
+        return this.http.post<any>(`${this.apiBaseUrl}/token/refresh/`, { refresh });
+    }
+
     // Manage Past Events----------------------------
     // get all past events
     getAllPastEvents() {
@@ -36,7 +40,7 @@ export class Api {
 
     // Update existing past event
     updatePastEvent(eventId: number, event: any) {
-        return this.http.put<any>(`${this.apiBaseUrl}/past-events/${eventId}/`, event);
+        return this.http.patch<any>(`${this.apiBaseUrl}/past-events/${eventId}/`, event);
     }
 
     // Delete past event
@@ -59,7 +63,7 @@ export class Api {
     }
     //update existing post
     updateNewPost(photoId: number, post: any) {
-        return this.http.put<any>(`${this.apiBaseUrl}/photos/${photoId}/`, post);
+        return this.http.patch<any>(`${this.apiBaseUrl}/photos/${photoId}/`, post);
     }
     //delete post
     deleteNewPost(photoId: number) {
@@ -79,7 +83,7 @@ export class Api {
     }
     //update existing video
     updateVideo(videoId: number, video: any) {
-        return this.http.put<any>(`${this.apiBaseUrl}/videos/${videoId}/`, video);
+        return this.http.patch<any>(`${this.apiBaseUrl}/videos/${videoId}/`, video);
     }
     //delete video
     deleteVideo(videoId: number) {

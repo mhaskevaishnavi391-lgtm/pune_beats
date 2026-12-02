@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Api } from '../../services/api';
 import { PhotoItem } from '../../models/photo.model';
 import { PhotoService } from '../../services/photo.service';
 
@@ -12,6 +13,7 @@ import { PhotoService } from '../../services/photo.service';
 })
 export class ManagePhotos implements OnInit {
   private photoService = inject(PhotoService);
+  private api = inject(Api);
 
   readonly photos = this.photoService.photos;
   readonly loading = this.photoService.loading;
@@ -115,6 +117,25 @@ export class ManagePhotos implements OnInit {
     this.editCategory = photo.category;
     this.editPhotoFile = null;
     this.editPreviewUrl.set(photo.imageUrl);
+
+    const numericId = Number(photo.id);
+    if (Number.isFinite(numericId)) {
+      this.api.getNewPhotoById(numericId).subscribe({
+        next: (res) => {
+          const item = res?.data ?? res;
+          if (!item || this.editingPhoto()?.id !== photo.id) {
+            return;
+          }
+          this.editTitle = String(item?.title ?? photo.title);
+          this.editDescription = String(item?.description ?? photo.description ?? '');
+          this.editCategory = String(item?.category ?? photo.category);
+          this.editPreviewUrl.set(String(item?.image ?? item?.imageUrl ?? photo.imageUrl));
+        },
+        error: () => {
+          // Keep prefilled values if single-photo fetch fails
+        },
+      });
+    }
   }
 
   cancelEdit() {

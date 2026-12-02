@@ -1,7 +1,7 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { catchError, throwError } from 'rxjs';
+import { catchError, from, switchMap, throwError } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
@@ -9,9 +9,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const accessToken = authService.getAccessToken();
 
-  const isLoginRequest = req.url.includes('/admin/login');
+  const isAuthRequest =
+    req.url.includes('/admin/login') || req.url.includes('/token/refresh');
   const authReq =
-    accessToken && !isLoginRequest
+    accessToken && !isAuthRequest
       ? req.clone({
           setHeaders: {
             Authorization: `Bearer ${accessToken}`,
@@ -23,14 +24,29 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     catchError((err: unknown) => {
       if (
         err instanceof HttpErrorResponse &&
-        !isLoginRequest &&
+        !isAuthRequest &&
         (err.status === 401 || err.status === 403)
       ) {
         const detail = String(
           err.error?.data?.detail ?? err.error?.detail ?? err.error?.message ?? ''
         ).toLowerCase();
-        if (detail.includes('token') && router.url.startsWith('/admin')) {
-          void authService.logout();
+        if (detail.includes('token') || err.status === 401) {
+          return from(authService.refreshAccessToken()).pipe(
+            switchMap((newToken) => {
+              if (newToken) {
+                const retryReq = req.clone({
+                  setHeaders: {
+                    Authorization: `Bearer ${newToken}`,
+                  },
+                });
+                return next(retryReq);
+              }
+              if (router.url.startsWith('/admin')) {
+                void authService.logout();
+              }
+              return throwError(() => err);
+            })
+          );
         }
       }
       return throwError(() => err);
