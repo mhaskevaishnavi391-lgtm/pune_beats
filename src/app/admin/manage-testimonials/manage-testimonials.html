@@ -40,6 +40,23 @@
       ></textarea>
     </div>
 
+    <div class="form-group">
+      <label for="testimonial-video">Video (Optional)</label>
+      <input
+        id="testimonial-video"
+        type="file"
+        accept="video/*"
+        (change)="onVideoSelected($event)"
+      />
+    </div>
+
+    @if (videoPreviewUrl()) {
+    <div style="margin-bottom: 14px;">
+      <video [src]="videoPreviewUrl()" controls muted playsinline
+        style="width: 180px; height: 115px; object-fit: cover; border-radius: 10px; background: #000;"></video>
+    </div>
+    }
+
     <button type="submit" class="primary-btn" [disabled]="saving()">
       {{ saving() ? 'Saving...' : 'Publish Testimonial' }}
     </button>
@@ -71,6 +88,23 @@
           required
         ></textarea>
       </div>
+
+      <div class="form-group">
+        <label for="edit-testimonial-video">Replace Video (Optional)</label>
+        <input
+          id="edit-testimonial-video"
+          type="file"
+          accept="video/*"
+          (change)="onEditVideoSelected($event)"
+        />
+      </div>
+
+      @if (editVideoPreviewUrl()) {
+      <div style="margin-bottom: 14px;">
+        <video [src]="editVideoPreviewUrl()" controls muted playsinline
+          style="width: 180px; height: 115px; object-fit: cover; border-radius: 10px; background: #000;"></video>
+      </div>
+      }
 
       <div class="modal-btns">
         <button type="button" class="secondary-btn" (click)="cancelEdit()">Cancel</button>
@@ -106,6 +140,11 @@
           </div>
 
           <p class="testimonial-quote">“{{ item.feedback }}”</p>
+
+          @if (item.videoUrl) {
+          <video [src]="item.videoUrl" controls preload="metadata" playsinline
+            style="width: 100%; border-radius: 10px; max-height: 200px; background: #000;"></video>
+          }
 
           <div class="item-actions">
             <button type="button" class="edit-btn" (click)="startEdit(item)">

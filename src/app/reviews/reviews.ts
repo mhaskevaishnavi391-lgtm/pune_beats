@@ -12,6 +12,7 @@ export interface ClientReview {
   rating: number;
   message: string;
   screenshot?: string;
+  videoUrl?: string;
   verified: boolean;
 }
 
@@ -25,7 +26,7 @@ export interface ClientReview {
 export class Reviews implements OnInit {
   private readonly api = inject(Api);
 
-  readonly reviews = signal<ClientReview[]>(this.defaultReviews());
+  readonly reviews = signal<ClientReview[]>([]);
   readonly activeScreenshot = signal<ClientReview | null>(null);
   readonly showForm = signal(false);
   readonly loading = signal(false);
@@ -37,6 +38,8 @@ export class Reviews implements OnInit {
     clientName: '',
     message: '',
   };
+  selectedVideoFile: File | null = null;
+  readonly videoPreviewUrl = signal('');
 
   ngOnInit() {
     this.loadFeedback();
@@ -113,6 +116,7 @@ export class Reviews implements OnInit {
       date: this.formatDate(item?.created_at ?? item?.date),
       rating: Number(item?.rating) || 5,
       message: String(item?.feedback ?? item?.message ?? item?.comment ?? ''),
+      videoUrl: item?.video ?? item?.videoUrl ?? undefined,
       verified: false,
     };
   }
@@ -125,11 +129,11 @@ export class Reviews implements OnInit {
         const apiReviews = list
           .map((item: any) => this.mapApiFeedback(item))
           .sort((a: ClientReview, b: ClientReview) => (b.apiId ?? 0) - (a.apiId ?? 0));
-        this.reviews.set([...apiReviews, ...this.defaultReviews()]);
+        this.reviews.set(apiReviews);
         this.loading.set(false);
       },
       error: () => {
-        this.reviews.set(this.defaultReviews());
+        this.reviews.set([]);
         this.loading.set(false);
       },
     });
@@ -145,6 +149,13 @@ export class Reviews implements OnInit {
     this.activeScreenshot.set(null);
   }
 
+  onVideoSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+    this.selectedVideoFile = file;
+    this.videoPreviewUrl.set(file ? URL.createObjectURL(file) : '');
+  }
+
   openForm() {
     this.editingReviewId.set(null);
     this.errorMessage.set('');
@@ -152,6 +163,8 @@ export class Reviews implements OnInit {
       clientName: '',
       message: '',
     };
+    this.selectedVideoFile = null;
+    this.videoPreviewUrl.set('');
     this.showForm.set(true);
   }
 
@@ -166,6 +179,8 @@ export class Reviews implements OnInit {
       clientName: review.clientName,
       message: review.message,
     };
+    this.selectedVideoFile = null;
+    this.videoPreviewUrl.set(review.videoUrl ?? '');
     this.showForm.set(true);
 
     this.api.getFeedbackById(targetId).subscribe({
@@ -180,6 +195,9 @@ export class Reviews implements OnInit {
               item?.feedback ?? item?.message ?? item?.comment ?? review.message
             ),
           };
+          if (!this.selectedVideoFile) {
+            this.videoPreviewUrl.set(String(item?.video ?? item?.videoUrl ?? review.videoUrl ?? ''));
+          }
         }
       },
       error: () => {
@@ -191,6 +209,8 @@ export class Reviews implements OnInit {
   closeForm() {
     this.showForm.set(false);
     this.editingReviewId.set(null);
+    this.selectedVideoFile = null;
+    this.videoPreviewUrl.set('');
     this.errorMessage.set('');
   }
 
@@ -211,11 +231,16 @@ export class Reviews implements OnInit {
 
     this.submitting.set(true);
     this.errorMessage.set('');
-    const payload = { name, feedback };
+    const formData = new FormData();
+    formData.append('name', name);
+    formData.append('feedback', feedback);
+    if (this.selectedVideoFile) {
+      formData.append('video', this.selectedVideoFile);
+    }
     const editId = this.editingReviewId();
 
     if (editId != null) {
-      this.api.updateFeedback(editId, payload).subscribe({
+      this.api.updateFeedback(editId, formData).subscribe({
         next: (res) => {
           const updatedItem = res?.data ?? res;
           const mapped = this.mapApiFeedback({
@@ -242,7 +267,7 @@ export class Reviews implements OnInit {
       return;
     }
 
-    this.api.createNewFeedback(payload).subscribe({
+    this.api.createNewFeedback(formData).subscribe({
       next: (res) => {
         const createdItem = res?.data ?? res;
         const mapped = this.mapApiFeedback({

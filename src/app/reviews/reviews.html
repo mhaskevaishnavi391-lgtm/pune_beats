@@ -37,27 +37,22 @@
 
       <p class="review-message">“{{ review.message }}”</p>
 
+      @if (review.videoUrl) {
+      <video [src]="review.videoUrl" controls preload="metadata" playsinline class="review-card-video"
+        style="width: 100%; border-radius: 12px; max-height: 220px; background: #000;"></video>
+      }
+
       @if (review.screenshot) {
       <button type="button" class="proof-btn" (click)="openScreenshot(review)">
         <i class="bi bi-image"></i> View WhatsApp Screenshot
       </button>
       }
 
-      @if (!review.verified && review.apiId != null) {
-      <div class="review-card-actions">
-        <button type="button" class="edit-review-btn" (click)="openEditForm(review)">
-          <i class="bi bi-pencil"></i> Edit
-        </button>
-        <button type="button" class="delete-review-btn" (click)="deleteReview(review)">
-          <i class="bi bi-trash"></i> Delete
-        </button>
-      </div>
-      }
     </article>
     }
   </div>
 
-  <div class="video-reviews-block">
+  <!-- <div class="video-reviews-block">
     <h3 class="video-reviews-title">VIDEO <span>TESTIMONIALS</span></h3>
     <div class="video-reviews-grid">
       <div class="video-review-card">
@@ -76,7 +71,7 @@
         <div class="video-review-caption">Client Video Review 2</div>
       </div>
     </div>
-  </div>
+  </div> -->
 
   <div class="reviews-actions">
     <button type="button" class="add-review-btn" (click)="openForm()">
@@ -111,6 +106,16 @@
           <textarea id="review-feedback" name="message" [(ngModel)]="newReview.message" rows="4"
             placeholder="Share your feedback about BEATS BAND..." required></textarea>
         </div>
+
+        <div class="form-field">
+          <label for="review-video">Video/Image (Optional)</label>
+          <input id="review-video" type="file" accept="video/*, image/*" (change)="onVideoSelected($event)" />
+        </div>
+
+        @if (videoPreviewUrl()) {
+        <video [src]="videoPreviewUrl()" controls muted playsinline
+          style="width: 100%; border-radius: 10px; max-height: 180px; background: #000;"></video>
+        }
 
         <div class="modal-form-actions">
           <button type="button" class="cancel-review-btn" (click)="closeForm()">Cancel</button>

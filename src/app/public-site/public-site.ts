@@ -60,7 +60,7 @@ export class PublicSite implements OnInit, OnDestroy {
         'Honored to mentor and judge emerging vocal talent across leading college festivals and cultural competitions for over five years.',
       ctaText: 'Meet Our Artists',
       ctaHref: '#artist',
-      image: 'assets/image/home-hero-2.jpg',
+      image: 'assets/image/home11.jpeg',
       alt: 'BEATS BAND Live Performance 2',
     },
     {
@@ -71,7 +71,7 @@ export class PublicSite implements OnInit, OnDestroy {
         'Step into The Acoustic Night—a soulful, unplugged evening of heartfelt melodies crafted to soothe the mind, uplift spirits, and bring people together.',
       ctaText: 'Book Your Event',
       ctaHref: '#contact',
-      image: 'assets/image/home-hero-3.jpg',
+      image: 'assets/image/home111.jpeg',
       alt: 'BEATS BAND Live Performance 3',
     },
   ];

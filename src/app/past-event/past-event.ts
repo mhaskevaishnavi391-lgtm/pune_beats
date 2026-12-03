@@ -1,6 +1,5 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { BandService } from '../services/band.service';
 import { EventService } from '../services/event.service';
 import { PastEvent } from '../models/band.models';
 
@@ -10,23 +9,33 @@ import { PastEvent } from '../models/band.models';
   templateUrl: './past-event.html',
   styleUrl: './past-event.css',
 })
-export class PastEvents {
-  private bandService = inject(BandService);
+export class PastEvents implements OnInit {
   private eventService = inject(EventService);
 
-  readonly allEvents = computed<PastEvent[]>(() => {
-    const cloudEvents: PastEvent[] = this.eventService.events().map((e) => ({
-      id: `fs-event-${e.id}`,
-      name: e.name,
-      category: e.category,
-      date: e.date,
-      location: e.location ?? 'Pune',
-      image: e.imageUrl,
-      description: e.description,
-      highlights: e.highlights,
-    }));
+  ngOnInit() {
+    void this.eventService.loadEvents();
+  }
 
-    return [...cloudEvents, ...this.bandService.events()];
+  private isVideoUrl(url?: string): boolean {
+    if (!url) return false;
+    return /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(url);
+  }
+
+  readonly allEvents = computed<PastEvent[]>(() => {
+    return this.eventService.events().map((e) => {
+      const isVideo = this.isVideoUrl(e.imageUrl);
+      return {
+        id: `fs-event-${e.id}`,
+        name: e.name,
+        category: e.category,
+        date: e.date,
+        location: e.location ?? 'Pune',
+        image: isVideo ? '' : e.imageUrl,
+        videoUrl: isVideo ? e.imageUrl : undefined,
+        description: e.description,
+        highlights: e.highlights,
+      };
+    });
   });
   readonly selectedCategory = signal<string>('All');
   readonly searchQuery = signal<string>('');

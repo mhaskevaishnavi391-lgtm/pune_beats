@@ -1,6 +1,5 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { PhotoService } from '../services/photo.service';
-import { VideoService } from '../services/video.service';
 import { GalleryItem } from '../models/band.models';
 
 @Component({
@@ -11,31 +10,19 @@ import { GalleryItem } from '../models/band.models';
 })
 export class Gallary implements OnInit {
   private photoService = inject(PhotoService);
-  private videoService = inject(VideoService);
 
   ngOnInit() {
     void this.photoService.loadPhotos();
-    void this.videoService.loadVideos();
   }
 
   readonly allItems = computed<GalleryItem[]>(() => {
-    const apiPhotos: GalleryItem[] = this.photoService.photos().map((p) => ({
+    return this.photoService.photos().map((p) => ({
       id: `api-photo-${p.id}`,
       title: p.title,
       category: p.category,
       image: p.imageUrl,
       mediaType: 'image',
     }));
-
-    const apiVideos: GalleryItem[] = this.videoService.videos().map((v) => ({
-      id: `api-video-${v.id}`,
-      title: v.title,
-      category: v.category,
-      videoUrl: v.videoUrl,
-      mediaType: 'video',
-    }));
-
-    return [...apiPhotos, ...apiVideos];
   });
   readonly selectedCategory = signal<string>('All');
   readonly activeLightboxItem = signal<GalleryItem | null>(null);
@@ -92,6 +79,10 @@ export class Gallary implements OnInit {
   }
 
   setCategory(cat: string) {
+    if (cat === 'Live Videos') {
+      document.getElementById('videos')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
     this.selectedCategory.set(cat);
   }
 

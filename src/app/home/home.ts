@@ -23,11 +23,11 @@ export class Home implements OnInit, OnDestroy {
       alt: 'Beats Band live acoustic performance',
     },
     {
-      src: 'assets/image/home-hero-2.jpg',
+      src: 'assets/image/home11.jpeg',
       alt: 'Beats Band electric guitar stage performance',
     },
     {
-      src: 'assets/image/home-hero-3.jpg',
+      src: 'assets/image/home111.jpeg',
       alt: 'Beats Band live singing and guitar',
     },
   ];

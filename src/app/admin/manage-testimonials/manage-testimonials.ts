@@ -6,6 +6,7 @@ export interface AdminTestimonial {
   id: number;
   name: string;
   feedback: string;
+  videoUrl?: string;
   createdAt: string;
 }
 
@@ -27,10 +28,14 @@ export class ManageTestimonials implements OnInit {
 
   name = '';
   feedback = '';
+  selectedVideoFile: File | null = null;
+  readonly videoPreviewUrl = signal('');
 
   readonly editingTestimonial = signal<AdminTestimonial | null>(null);
   editName = '';
   editFeedback = '';
+  editVideoFile: File | null = null;
+  readonly editVideoPreviewUrl = signal('');
 
   ngOnInit() {
     this.loadTestimonials();
@@ -56,8 +61,23 @@ export class ManageTestimonials implements OnInit {
       id: Number(item?.id ?? 0),
       name: String(item?.name ?? item?.clientName ?? item?.client_name ?? 'Guest'),
       feedback: String(item?.feedback ?? item?.message ?? item?.comment ?? ''),
+      videoUrl: item?.video ?? item?.videoUrl ?? undefined,
       createdAt: this.formatDate(item?.created_at ?? item?.date),
     };
+  }
+
+  onVideoSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+    this.selectedVideoFile = file;
+    this.videoPreviewUrl.set(file ? URL.createObjectURL(file) : '');
+  }
+
+  onEditVideoSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+    this.editVideoFile = file;
+    this.editVideoPreviewUrl.set(file ? URL.createObjectURL(file) : '');
   }
 
   loadTestimonials() {
@@ -97,7 +117,14 @@ export class ManageTestimonials implements OnInit {
     }
 
     this.saving.set(true);
-    this.api.createNewFeedback({ name: trimmedName, feedback: trimmedFeedback }).subscribe({
+    const formData = new FormData();
+    formData.append('name', trimmedName);
+    formData.append('feedback', trimmedFeedback);
+    if (this.selectedVideoFile) {
+      formData.append('video', this.selectedVideoFile);
+    }
+
+    this.api.createNewFeedback(formData).subscribe({
       next: (res) => {
         const created = this.mapItem({
           ...(res?.data ?? res),
@@ -107,6 +134,8 @@ export class ManageTestimonials implements OnInit {
         this.testimonials.update((items) => [created, ...items]);
         this.name = '';
         this.feedback = '';
+        this.selectedVideoFile = null;
+        this.videoPreviewUrl.set('');
         this.saving.set(false);
         this.statusMessage.set('Testimonial added successfully!');
       },
@@ -127,6 +156,8 @@ export class ManageTestimonials implements OnInit {
     this.editingTestimonial.set(item);
     this.editName = item.name;
     this.editFeedback = item.feedback;
+    this.editVideoFile = null;
+    this.editVideoPreviewUrl.set(item.videoUrl ?? '');
 
     this.api.getFeedbackById(item.id).subscribe({
       next: (res) => {
@@ -138,6 +169,9 @@ export class ManageTestimonials implements OnInit {
           this.editFeedback = String(
             fetched?.feedback ?? fetched?.message ?? fetched?.comment ?? item.feedback
           );
+          if (!this.editVideoFile) {
+            this.editVideoPreviewUrl.set(String(fetched?.video ?? fetched?.videoUrl ?? item.videoUrl ?? ''));
+          }
         }
       },
       error: () => {
@@ -148,6 +182,8 @@ export class ManageTestimonials implements OnInit {
 
   cancelEdit() {
     this.editingTestimonial.set(null);
+    this.editVideoFile = null;
+    this.editVideoPreviewUrl.set('');
   }
 
   saveEdit() {
@@ -167,8 +203,15 @@ export class ManageTestimonials implements OnInit {
     this.errorMessage.set('');
     this.statusMessage.set('');
 
+    const formData = new FormData();
+    formData.append('name', trimmedName);
+    formData.append('feedback', trimmedFeedback);
+    if (this.editVideoFile) {
+      formData.append('video', this.editVideoFile);
+    }
+
     this.api
-      .updateFeedback(current.id, { name: trimmedName, feedback: trimmedFeedback })
+      .updateFeedback(current.id, formData)
       .subscribe({
         next: (res) => {
           const updatedRaw = res?.data ?? res;
