@@ -48,6 +48,13 @@ export const routes: Routes = [
             (m) => m.ManageTestimonials
           ),
       },
+      {
+        path: 'shows',
+        loadComponent: () =>
+          import('./admin/manage-shows/manage-shows').then(
+            (m) => m.ManageShows
+          ),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

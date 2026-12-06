@@ -1,0 +1,162 @@
+<section class="manage-page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">SHOW BOOKING MANAGER</p>
+      <h1>MANAGE <span>MY SHOWS</span></h1>
+    </div>
+  </div>
+
+  @if (errorMessage()) {
+  <div class="alert alert-error">{{ errorMessage() }}</div>
+  }
+  @if (statusMessage()) {
+  <div class="alert alert-success">{{ statusMessage() }}</div>
+  }
+
+  <form (ngSubmit)="onSaveShow()" class="upload-card">
+    <h2>{{ editingShowId() ? 'Edit Show Details' : 'Add New Show' }}</h2>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="show-organiser">Organiser Name *</label>
+        <input
+          id="show-organiser"
+          name="organiserName"
+          type="text"
+          [(ngModel)]="organiserName"
+          placeholder="e.g. Rohan Patil"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="show-date">Event Date *</label>
+        <input id="show-date" name="eventDate" type="date" [(ngModel)]="eventDate" required />
+      </div>
+
+      <div class="form-group">
+        <label for="show-time">Event Time</label>
+        <input id="show-time" name="eventTime" type="time" [(ngModel)]="eventTime" />
+      </div>
+
+      <div class="form-group">
+        <label for="show-phone">Phone Number</label>
+        <input
+          id="show-phone"
+          name="phoneNumber"
+          type="tel"
+          [(ngModel)]="phoneNumber"
+          placeholder="e.g. +91 98765 43210"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="show-venue">Event Venue *</label>
+        <input
+          id="show-venue"
+          name="eventVenue"
+          type="text"
+          [(ngModel)]="eventVenue"
+          placeholder="e.g. JW Marriott"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="show-total-amount">Total Amount (₹)</label>
+        <input
+          id="show-total-amount"
+          name="totalAmount"
+          type="number"
+          min="0"
+          [(ngModel)]="totalAmount"
+          placeholder="Total Amount (₹)"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="show-advance">Advance Payment (₹)</label>
+        <input
+          id="show-advance"
+          name="advancePayment"
+          type="number"
+          min="0"
+          [(ngModel)]="advancePayment"
+          placeholder="Advance Payment (₹)"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="show-remaining-amount">Remaining Amount (₹)</label>
+        <input
+          id="show-remaining-amount"
+          name="remainingAmount"
+          type="number"
+          min="0"
+          [(ngModel)]="remainingAmount"
+          placeholder="Remaining Amount (₹)"
+        />
+      </div>
+    </div>
+
+    <div class="toggle-row">
+      <div class="toggle-label-wrap">
+        <span class="toggle-title">All Paid</span>
+        <span class="toggle-subtitle">Toggle on when full payment is completed</span>
+      </div>
+      <label class="switch" for="show-all-paid">
+        <input id="show-all-paid" name="allPaid" type="checkbox" [(ngModel)]="allPaid" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="primary-btn">
+        {{ editingShowId() ? 'Update Show' : 'Save Show' }}
+      </button>
+      @if (editingShowId()) {
+      <button type="button" class="secondary-btn" (click)="cancelEdit()">Cancel</button>
+      }
+    </div>
+  </form>
+
+  <div class="items-section">
+    <h2>Scheduled Shows ({{ shows().length }})</h2>
+    @if (shows().length > 0) {
+    <div class="items-grid">
+      @for (show of shows(); track show.id) {
+      <div class="item-card">
+        <div class="item-body">
+          <div class="show-card-top">
+            <span class="cat-pill" [class.paid-pill]="show.allPaid">
+              {{ show.allPaid ? 'All Paid' : 'Pending' }}
+            </span>
+            <span class="meta-line">📅 {{ show.eventDate }}</span>
+          </div>
+
+          <h3>{{ show.organiserName }}</h3>
+          <p class="venue-line">📍 {{ show.eventVenue }}</p>
+          @if (show.eventTime || show.phoneNumber) {
+          <p>
+            {{ show.eventTime ? '⏰ ' + show.eventTime : '' }}
+            {{ show.eventTime && show.phoneNumber ? ' · ' : '' }}
+            {{ show.phoneNumber ? '📞 ' + show.phoneNumber : '' }}
+          </p>
+          }
+          <p class="amount-line">
+            Total: ₹{{ show.totalAmount ?? 0 }} · Remaining: ₹{{ show.remainingAmount ?? 0 }} · Adv: ₹{{ show.advancePayment ?? 0 }}
+          </p>
+
+          <div class="item-actions">
+            <button type="button" class="edit-btn" (click)="startEdit(show)">Edit</button>
+            <button type="button" class="delete-btn" (click)="deleteShow(show)">Delete</button>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+    } @else {
+    <p class="empty-msg">No shows added yet. Use the form above to add your first show.</p>
+    }
+  </div>
+</section>
